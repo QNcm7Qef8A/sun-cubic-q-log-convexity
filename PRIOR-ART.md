@@ -1,6 +1,14 @@
 # Prior-art search for the rising binomial cubes
 
-**Search date: 2026-11-26.** Within the public sources inspected, we found no earlier proof or Lean formalization of the full coefficientwise result below. This is a bounded literature search. It does not establish priority.
+**Original search: 2026-11-26. Correction: 2026-12-03.** The original search missed an earlier public archive containing a mathematical proof of the same cubic result. We withdraw any implication of mathematical proof priority. No claim of formalization priority is made.
+
+## Earlier archive and comparison of scope
+
+- janahesse580-star, *Sun's binomial-power q-log-convexity conjecture: m=2,3 proofs and m>=4 counterexamples*, [GitHub repository](https://github.com/janahesse580-star/sun-binomial-q-log-convexity), [Zenodo concept DOI 10.5281/zenodo.24437479](https://doi.org/10.5281/zenodo.24437479). Reported public date: 2026-11-22. The DOI is identified as a concept DOI in that repository; the archived version and exact publication timestamp have not been independently retrieved in this review.
+- Mathematical scope: the archive presents full proofs for m=2,3 using algebraic certificates and exact rational Python checks, and a uniform negative quadratic coefficient for m>=4 and n>=23. Its cubic positivity result is stronger than our nonnegativity statement on the supported nonconstant degrees.
+- Lean scope: the earlier README lists `coeff_two_negative`, `not_qLogConvex`, `fourth_counterexample`, `coeff_two_positive_square_or_cube`, and selected cubic identities in `SunBinomial/CubicAlgebra.lean`. It explicitly states that the full coefficientwise positivity proofs for m=2,3 are not yet fully formalized in Lean. This is a description of its documented scope, not an independent build audit.
+- Our scope: `SunCubic.fullCubic` and `SunCubic.fullPolynomial` provide proof source covering all n>=1 and d>=0 for m=3, including the truncated high-degree region and vanishing coefficients beyond degree 2n. The repository reports a Lean Web check on 2026-11-26 with Lean v4.37.0-rc1, with only `propext`, `Classical.choice`, and `Quot.sound` listed by the axiom report. The exact Mathlib revision of that session is unknown; independent reproduction using the repository pin remains pending.
+- Contribution and limits: the end-to-end Lean proof source extends beyond the earlier repository's documented cubic formalization scope. Both mathematical approaches use algebraic cancellation, degree ranges, moment estimates and sign certificates. A detailed identity-by-identity comparison and development-history audit are still needed before asserting a distinct mathematical method or independent derivation. No global priority claim is supported by this bounded review.
 
 ## What would count as an earlier proof?
 
